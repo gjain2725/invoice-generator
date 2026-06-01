@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>₹</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Invoice Generator</div>
+    <nav>
+      <a href="index.html">Create</a>
+      <a href="history.html">History</a>
+      <a href="settings.html" class="active">Settings</a>
+    </nav>
+  </header>
+
+  <main class="page-wrap" style="max-width:760px">
+    <div class="panel panel-pad">
+      <div class="section-title">Company Details</div>
+      <div class="field">
+        <label>Company Name</label>
+        <input id="companyName" type="text">
+      </div>
+      <div class="field">
+        <label>Address</label>
+        <textarea id="companyAddress"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>GSTIN</label><input id="gstin" type="text" placeholder="27ABCDE1234F1Z5"></div>
+        <div class="field"><label>State (place of supply)</label><input id="companyState" type="text"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Email</label><input id="companyEmail" type="email"></div>
+        <div class="field"><label>Phone</label><input id="companyPhone" type="text"></div>
+      </div>
+      <div class="field">
+        <label>Logo</label>
+        <input id="logoInput" type="file" accept="image/*">
+        <div class="hint">PNG/JPG/SVG. Stored locally in your browser.</div>
+        <img id="logoPreview" class="logo-preview" style="display:none" alt="logo preview">
+        <div style="margin-top:6px"><button class="btn btn-sm btn-danger" id="removeLogo" type="button">Remove logo</button></div>
+      </div>
+
+      <div class="section-title">Payment / Bank Details</div>
+      <div class="form-row">
+        <div class="field"><label>Account Holder</label><input id="bankHolder" type="text"></div>
+        <div class="field"><label>Bank Name</label><input id="bankName" type="text"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>Account Number</label><input id="bankAccount" type="text"></div>
+        <div class="field"><label>IFSC</label><input id="bankIfsc" type="text"></div>
+      </div>
+      <div class="form-row">
+        <div class="field"><label>UPI ID</label><input id="upiId" type="text" placeholder="name@bank"></div>
+        <div class="field"><label>Payment Link ("Pay online")</label><input id="paymentLink" type="url" placeholder="https://..."></div>
+      </div>
+
+      <div class="section-title">Invoice Defaults</div>
+      <div class="form-row three">
+        <div class="field"><label>Invoice Prefix</label><input id="invoicePrefix" type="text" placeholder="INV-"></div>
+        <div class="field"><label>Default Tax %</label><input id="defaultTaxRate" type="number" min="0" step="any"></div>
+        <div class="field">
+          <label>Default Currency</label>
+          <select id="currency">
+            <option value="INR">₹ INR</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="GBP">£ GBP</option>
+            <option value="AED">د.إ AED</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label>Brand / Accent Colour</label>
+        <div class="inline-flex">
+          <input id="accentColor" type="color" style="width:54px;height:40px;padding:3px">
+          <input id="accentColorText" type="text" style="max-width:140px" placeholder="#1d4ed8">
+        </div>
+      </div>
+      <div class="field">
+        <label>Default Notes</label>
+        <textarea id="defaultNotes"></textarea>
+      </div>
+      <div class="field">
+        <label>Default Terms &amp; Conditions</label>
+        <textarea id="defaultTerms"></textarea>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-primary" id="saveSettings">💾 Save Settings</button>
+        <button class="btn btn-ghost" id="resetSettings">↺ Reset to defaults</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/settings.js"></script>
+</body>
+</html>

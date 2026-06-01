@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice History</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/invoice.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>₹</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Invoice Generator</div>
+    <nav>
+      <a href="index.html">Create</a>
+      <a href="history.html" class="active">History</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="spacer"></div>
+    <a href="index.html" class="btn btn-primary btn-sm">＋ New Invoice</a>
+  </header>
+
+  <main class="page-wrap">
+    <div class="panel-head" style="border:none;padding-left:0;padding-right:0">
+      <div><h2 style="margin:0">Invoice History</h2><div class="sub" id="countLabel"></div></div>
+      <input type="search" id="searchBox" placeholder="Search number / client…" style="max-width:260px">
+    </div>
+    <div class="panel" style="overflow:hidden">
+      <table class="history-table">
+        <thead>
+          <tr>
+            <th>Invoice #</th>
+            <th>Client</th>
+            <th>Date</th>
+            <th class="right">Amount</th>
+            <th>Status</th>
+            <th class="right">Actions</th>
+          </tr>
+        </thead>
+        <tbody id="historyBody"></tbody>
+      </table>
+      <div id="emptyState" class="empty" style="display:none">
+        No invoices yet. <a href="index.html">Create your first invoice →</a>
+      </div>
+    </div>
+  </main>
+
+  <!-- hidden render target for re-generating PDFs from history -->
+  <div style="position:fixed;left:-99999px;top:0">
+    <div class="preview-scale" id="previewScale">
+      <div class="invoice-sheet" id="invoiceSheet"></div>
+    </div>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/invoice-render.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/history.js"></script>
+</body>
+</html>

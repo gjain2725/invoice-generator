@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/invoice.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='68' font-size='60' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>₹</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="dot"></span> Invoice Generator</div>
+    <nav>
+      <a href="index.html" class="active">Create</a>
+      <a href="history.html">History</a>
+      <a href="settings.html">Settings</a>
+    </nav>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-sm" id="newBtn">＋ New</button>
+  </header>
+
+  <main class="workspace">
+    <!-- ============ LEFT: FORM ============ -->
+    <section class="panel panel-pad" id="formPanel">
+      <div class="section-title">Invoice Details</div>
+      <div class="form-row three">
+        <div class="field">
+          <label>Invoice Number</label>
+          <input id="invoiceNumber" type="text">
+        </div>
+        <div class="field">
+          <label>Invoice Date</label>
+          <input id="invoiceDate" type="date">
+        </div>
+        <div class="field">
+          <label>Due Date</label>
+          <input id="dueDate" type="date">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Status</label>
+          <select id="status">
+            <option value="draft">Draft</option>
+            <option value="sent">Sent / Unpaid</option>
+            <option value="paid">Paid</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Currency</label>
+          <select id="currency">
+            <option value="INR">₹ INR — Indian Rupee</option>
+            <option value="USD">$ USD — US Dollar</option>
+            <option value="EUR">€ EUR — Euro</option>
+            <option value="GBP">£ GBP — Pound</option>
+            <option value="AED">د.إ AED — UAE Dirham</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="section-title">Bill To</div>
+      <div class="field">
+        <label>Client Name</label>
+        <input id="clientName" type="text" placeholder="John Doe">
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Company</label>
+          <input id="clientCompany" type="text" placeholder="Acme Corp">
+        </div>
+        <div class="field">
+          <label>Client GSTIN</label>
+          <input id="clientGstin" type="text" placeholder="27ABCDE1234F1Z5">
+        </div>
+      </div>
+      <div class="field">
+        <label>Address</label>
+        <textarea id="clientAddress" placeholder="Street, City, State - PIN"></textarea>
+      </div>
+      <div class="form-row">
+        <div class="field">
+          <label>Email</label>
+          <input id="clientEmail" type="email" placeholder="client@email.com">
+        </div>
+        <div class="field">
+          <label>Phone</label>
+          <input id="clientPhone" type="text" placeholder="+91 ...">
+        </div>
+      </div>
+
+      <div class="section-title">Line Items</div>
+      <table class="items-table">
+        <thead>
+          <tr>
+            <th class="col-desc">Description</th>
+            <th class="col-sm">Qty</th>
+            <th class="col-sm">Rate</th>
+            <th class="col-sm">Disc %</th>
+            <th class="col-sm">Tax %</th>
+            <th class="col-sm">Amount</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="itemsBody"></tbody>
+      </table>
+      <button class="btn btn-sm" id="addRowBtn" style="margin-top:10px">＋ Add Line Item</button>
+
+      <div class="section-title">Tax & Notes</div>
+      <div class="form-row">
+        <div class="field">
+          <label>GST Type</label>
+          <select id="taxType">
+            <option value="cgst_sgst">CGST + SGST (intra-state)</option>
+            <option value="igst">IGST (inter-state)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>&nbsp;</label>
+          <div class="hint">Tax % is set per line item above. This only controls how the GST is split in the summary.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label>Notes</label>
+        <textarea id="notes" placeholder="Notes shown on the invoice"></textarea>
+      </div>
+      <div class="field">
+        <label>Terms &amp; Conditions</label>
+        <textarea id="terms" placeholder="Payment terms..."></textarea>
+      </div>
+
+      <div class="actions-bar">
+        <button class="btn btn-primary" id="downloadBtn">⬇ Download PDF</button>
+        <button class="btn" id="saveBtn">💾 Save Invoice</button>
+        <button class="btn btn-ghost" id="resetBtn">↺ Reset</button>
+      </div>
+    </section>
+
+    <!-- ============ RIGHT: LIVE PREVIEW ============ -->
+    <section class="panel preview-panel">
+      <div class="panel-head">
+        <div><h2>Live Preview</h2><div class="sub">A4 · updates as you type</div></div>
+        <div class="inline-flex">
+          <button class="btn btn-sm" id="zoomOut">−</button>
+          <span id="zoomLabel" class="sub" style="width:42px;text-align:center">100%</span>
+          <button class="btn btn-sm" id="zoomIn">＋</button>
+        </div>
+      </div>
+      <div class="preview-viewport" id="previewViewport">
+        <div class="preview-scale" id="previewScale">
+          <div class="invoice-sheet" id="invoiceSheet"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- html2pdf bundles jsPDF + html2canvas -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.3/html2pdf.bundle.min.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/invoice-render.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/preview.js"></script>
+  <script src="js/pdf.js"></script>
+  <script src="js/form.js"></script>
+</body>
+</html>

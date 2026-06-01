@@ -1,0 +1,21 @@
+# Netlify configuration for the Invoice Generation Tool
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  # Use esbuild so the @netlify/blobs ESM package bundles cleanly
+  node_bundler = "esbuild"
+
+# Pretty URLs -> serve the .html files at extension-less paths
+[[redirects]]
+  from = "/history"
+  to = "/history.html"
+  status = 200
+
+[[redirects]]
+  from = "/settings"
+  to = "/settings.html"
+  status = 200
+
+# SPA-style fallback is NOT used; static files are served directly.
